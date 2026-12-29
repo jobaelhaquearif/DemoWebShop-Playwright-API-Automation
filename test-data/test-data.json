@@ -1,20 +1,20 @@
 {
   "invalidLogin": {
-    "email": "Arif@gmail.com",
+    "email": "invalid.user@example.com",
     "password": "InvalidPassword123!"
   },
   "registration": {
-    "firstName": "Jobael",
-    "lastName": "Arif",
-    "password": "Password@123"
+    "firstName": "QA",
+    "lastName": "Automation",
+    "password": "TestOnly_Password_123!"
   },
   "q3SearchTerm": "14.1-inch Laptop",
   "q3Quantity": 2,
   "billingAddress": {
     "country": "Bangladesh",
     "city": "Dhaka",
-    "address": "Mohammadpur",
-    "zipCode": "1216",
-    "phone": "01675979838"
+    "address": "123 Test Street",
+    "zipCode": "1000",
+    "phone": "01234567890"
   }
 }
