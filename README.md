@@ -1,5 +1,7 @@
 # Demo Web Shop UI & JSONPlaceholder API Automation
 
+[![QA Automation](https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation/actions/workflows/qa-automation.yml/badge.svg)](https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation/actions/workflows/qa-automation.yml)
+
 A JavaScript QA automation practice project combining Playwright UI tests for Demo Web Shop with Postman/Newman API tests for JSONPlaceholder.
 
 ## Project Scope
@@ -74,6 +76,10 @@ npx playwright test --project=chromium --headed
 ```bash
 npm run api
 ```
+
+## Continuous Integration
+
+GitHub Actions is configured to run the Chromium Playwright suite and Newman API collection on pushes and pull requests targeting `main`. Test artifacts are uploaded when available. The workflow result must be checked before treating a commit as validated.
 
 ## Reports
 
