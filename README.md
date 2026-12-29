@@ -1,25 +1,24 @@
 # Demo Web Shop UI & JSONPlaceholder API Automation
 
-A JavaScript-based QA practice project combining Playwright UI automation for Demo Web Shop with Postman/Newman API testing for JSONPlaceholder.
+A JavaScript QA automation practice project combining Playwright UI tests for Demo Web Shop with Postman/Newman API tests for JSONPlaceholder.
 
-## Scope
+## Project Scope
 
-### UI automation
-- Q1 — Invalid login validation.
-- Q2 — Registration and add-to-cart workflow.
-- Q3 — Product search and checkout workflow.
+### Playwright UI automation
+- **Q1:** Invalid login validation.
+- **Q2:** User registration and add-to-cart workflow.
+- **Q3:** Product search and end-to-end checkout workflow.
 
-The project uses Playwright Test and the Page Object Model (POM), with test data stored separately.
+The UI suite uses Playwright Test and the Page Object Model (POM). Reusable input values are maintained in `test-data/test-data.json`.
 
-### API automation
-- GET user records from JSONPlaceholder.
-- Save a returned user ID as a collection variable.
-- PUT an updated user representation and validate the response.
+### Postman / Newman API automation
+- Retrieve user records from JSONPlaceholder.
+- Store a returned user ID in a collection variable.
+- Send a PUT request with an updated user representation and validate the response.
 
-**Important:** JSONPlaceholder is a mock API. PUT responses simulate an update and do not persist changes to a production database.
+> **API limitation:** JSONPlaceholder is a mock API. Its PUT response simulates an update; it does not persist changes to a production database.
 
 ## Technology Stack
-
 - JavaScript / Node.js
 - Playwright Test
 - Page Object Model
@@ -27,19 +26,19 @@ The project uses Playwright Test and the Page Object Model (POM), with test data
 - Allure reporting
 - Git / GitHub
 
-## Project Structure
+## Repository Structure
+- `pages/` — Page Object Model classes.
+- `tests/` — Playwright test specifications.
+- `test-data/` — reusable, non-production test data.
+- `api-tests/` — Postman collection.
+- `playwright.config.js` — browser, base URL, timeout, and reporter configuration.
 
-- pages/ — page-object classes.
-- tests/ — Playwright test specifications.
-- test-data/ — reusable test data.
-- api-tests/ — Postman collection.
-- playwright.config.js — browser and reporter configuration.
-
-Generated output such as node_modules/, playwright-report/, allure-results/, and allure-report/ should remain excluded from version control.
+## Prerequisites
+- Node.js LTS
+- npm
+- Chromium browser (installed in the setup step below)
 
 ## Setup
-
-Requirements: Node.js LTS and npm.
 
 ```bash
 git clone https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation.git
@@ -48,37 +47,58 @@ npm install
 npx playwright install chromium
 ```
 
-## Run UI Tests
+## Execute UI Tests
+
+Run the full Chromium suite:
 
 ```bash
-npx playwright test tests/q1-invalid-login.spec.js
-npx playwright test tests/q2-register-cart.spec.js
-npx playwright test tests/q3-search-checkout.spec.js
-npx playwright test
+npm test
 ```
 
-## Run API Tests
+Run an individual scenario:
 
 ```bash
-npx newman run "api-tests/Module 09 - JSONPlaceholder Users API.postman_collection.json"
+npm run q1
+npm run q2
+npm run q3
 ```
 
-Confirm the actual collection filename in api-tests/ before running; use the exact committed filename if it differs.
+Run with the browser UI visible when debugging:
+
+```bash
+npx playwright test --project=chromium --headed
+```
+
+## Execute API Tests
+
+```bash
+npm run api
+```
 
 ## Reports
 
+Open the Playwright HTML report after a test run:
+
 ```bash
-npx playwright show-report
-allure generate allure-results --clean -o allure-report
-allure open allure-report
+npm run report:html
 ```
 
-## Execution Status
+Generate and open the Allure report:
 
-The submitted project materials include a historical report of successful UI and API execution. The current repository state has not been freshly executed as part of this documentation refresh. Therefore, no current pass rate is asserted here. Run the commands above and review the generated reports before using a result as current evidence.
+```bash
+npm run report:allure
+npm run report:allure:open
+```
 
-The live practice website may change its DOM, validation messages, or checkout steps. Verify selectors and required fields against the live site before changing test logic. Use practice data only; never enter real payment credentials.
+## Test Data and Security
+- The committed test data uses generic dummy values.
+- Do not add real personal information, production credentials, payment details, access tokens, or secrets to the repository.
+- Use only practice data on the public Demo Web Shop site.
+
+## Execution Status and Limitations
+The screenshots and report files in this repository are historical evidence from earlier execution. They are not proof that the current repository state has passed a fresh run. No current pass rate is claimed in this README.
+
+The practice website is an external dependency and may change its selectors, validation messages, product catalogue, or checkout flow. Re-run the suite and inspect failures against the live site before treating the results as current evidence. The checkout scenario interacts with a third-party practice website; do not use real payment credentials.
 
 ## Repository
-
 [DemoWebShop-Playwright-API-Automation](https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation)
