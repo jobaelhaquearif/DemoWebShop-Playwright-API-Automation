@@ -2,10 +2,8 @@
   "info": {
     "_postman_id": "2d6e58a3-6dd4-4454-b72e-b4ef08bec456",
     "name": "Module 09 - JSONPlaceholder Users API",
-    "description": "GET all users, save one ID, then PUT dynamic name/email/company.name.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "58568289",
-    "_collection_link": "https://go.postman.co/collection/58568289-2d6e58a3-6dd4-4454-b72e-b4ef08bec456?source=collection_link"
+    "description": "GET user records, store a returned user ID, then PUT a dynamically generated QA user representation. JSONPlaceholder simulates updates and does not persist them.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
@@ -56,7 +54,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const randomNumber = Math.floor(Math.random() * 1000);\r\n\r\npm.collectionVariables.set(\"updatedName\", \"Arif Ahmed \" + randomNumber);\r\npm.collectionVariables.set(\"updatedEmail\", \"arif\" + randomNumber + \"@gmail.com\");\r\npm.collectionVariables.set(\"updatedCompany\", \"Tech Solutions \" + randomNumber);\r\n"
+              "const randomNumber = Math.floor(Math.random() * 100000);\npm.collectionVariables.set(\"updatedName\", \"QA User \" + randomNumber);\npm.collectionVariables.set(\"updatedEmail\", \"qa.user.\" + randomNumber + \"@example.com\");\npm.collectionVariables.set(\"updatedCompany\", \"QA Demo Company \" + randomNumber);"
             ]
           }
         }
@@ -71,7 +69,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"id\": {{userId}},\n  \"name\": \"{{updatedName}}\",\n  \"username\": \"arif_qa\",\n  \"email\": \"{{updatedEmail}}\",\n  \"phone\": \"{{originalPhone}}\",\n  \"company\": {\n    \"name\": \"{{updatedCompany}}\"\n  }\n}\n",
+          "raw": "{\n  \"id\": {{userId}},\n  \"name\": \"{{updatedName}}\",\n  \"username\": \"qa_automation\",\n  \"email\": \"{{updatedEmail}}\",\n  \"phone\": \"{{originalPhone}}\",\n  \"company\": {\n    \"name\": \"{{updatedCompany}}\"\n  }\n}\n",
           "options": {
             "raw": {
               "language": "json"
