@@ -101,8 +101,23 @@ npm run report:allure:open
 - Do not add real personal information, production credentials, payment details, access tokens, or secrets to the repository.
 - Use only practice data on the public Demo Web Shop site.
 
+## Verified CI Execution
+
+Latest verified GitHub Actions run: **QA Automation #10** (29 December 2026).
+
+| Suite | Result |
+|---|---:|
+| Playwright UI scenarios | 3 passed, 0 failed |
+| Newman API requests | 2 executed, 0 failed |
+| Newman assertions | 9 passed, 0 failed |
+| Combined automated checks | 12 passed, 0 failed |
+
+The run completed both the Playwright UI and Newman API jobs successfully. The Playwright report and test artifacts were uploaded as a GitHub Actions artifact (14-day retention).
+
+> **Security follow-up:** The same CI run reported 20 npm audit vulnerabilities (7 moderate, 12 high, 1 critical). The test run passed, but dependency security remediation remains in progress. A passing test suite does not mean the dependency tree is vulnerability-free.
+
 ## Execution Status and Limitations
-The screenshots and report files in this repository are historical evidence from earlier execution. They are not proof that the current repository state has passed a fresh run. No current pass rate is claimed in this README.
+Screenshots and report files committed in this repository may represent earlier executions. The verified CI metrics above refer specifically to the recorded GitHub Actions run and its tested commit.
 
 The practice website is an external dependency and may change its selectors, validation messages, product catalogue, or checkout flow. Re-run the suite and inspect failures against the live site before treating the results as current evidence. The checkout scenario interacts with a third-party practice website; do not use real payment credentials.
 
