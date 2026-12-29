@@ -2,7 +2,7 @@
 
 [![QA Automation](https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation/actions/workflows/qa-automation.yml/badge.svg)](https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation/actions/workflows/qa-automation.yml)
 
-A JavaScript QA automation practice project combining Playwright UI tests for Demo Web Shop with Postman/Newman API tests for JSONPlaceholder.
+A JavaScript QA automation project combining Playwright UI tests for Demo Web Shop with Postman/Newman API tests for JSONPlaceholder.
 
 ## Project Scope
 
@@ -26,7 +26,7 @@ The UI suite uses Playwright Test and the Page Object Model (POM). Reusable inpu
 - Page Object Model
 - Postman / Newman
 - Allure reporting
-- Git / GitHub
+- Git / GitHub Actions
 
 ## Repository Structure
 - `pages/` — Page Object Model classes.
@@ -34,9 +34,10 @@ The UI suite uses Playwright Test and the Page Object Model (POM). Reusable inpu
 - `test-data/` — reusable, non-production test data.
 - `api-tests/` — Postman collection.
 - `playwright.config.js` — browser, base URL, timeout, and reporter configuration.
+- `.github/workflows/` — CI automation and dependency/security checks.
 
 ## Prerequisites
-- Node.js LTS
+- Node.js 24
 - npm
 - Chromium browser (installed in the setup step below)
 
@@ -50,8 +51,6 @@ npx playwright install chromium
 ```
 
 ## Execute UI Tests
-
-Run the full Chromium suite:
 
 ```bash
 npm test
@@ -79,7 +78,9 @@ npm run api
 
 ## Continuous Integration
 
-GitHub Actions is configured to run the Chromium Playwright suite and Newman API collection on pushes and pull requests targeting `main`. Test artifacts are uploaded when available. The workflow result must be checked before treating a commit as validated.
+GitHub Actions runs the Chromium Playwright suite and Newman API collection on pushes and pull requests targeting `main`. The workflow also runs an npm dependency audit and uploads the audit output as an artifact. Playwright reports and test artifacts are uploaded when available.
+
+[View GitHub Actions runs](https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation/actions).
 
 ## Reports
 
@@ -96,30 +97,35 @@ npm run report:allure
 npm run report:allure:open
 ```
 
+## Verified CI Execution
+
+Latest verified workflow run: [QA Automation #22](https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation/actions/runs/52465568673).
+
+| Check | Result |
+|---|---:|
+| Playwright UI scenarios | 3 passed |
+| Newman API requests | 2 executed |
+| Newman assertions | 9 passed |
+| Combined automated checks | 12 passed |
+| npm audit | Executed; findings retained as an artifact |
+
+Both the Playwright UI and Newman API jobs completed successfully in this run. The npm security audit artifact was uploaded separately for review.
+
+> **Security status:** The audit reported 20 dependency vulnerabilities (1 critical, 12 high, 7 moderate). The audit is currently non-blocking, so a green CI result confirms the test jobs passed; it does **not** mean the dependency tree is vulnerability-free. Dependency remediation requires compatibility review before applying major-version changes.
+
 ## Test Data and Security
+
 - The committed test data uses generic dummy values.
 - Do not add real personal information, production credentials, payment details, access tokens, or secrets to the repository.
 - Use only practice data on the public Demo Web Shop site.
-
-## Verified CI Execution
-
-Latest verified GitHub Actions run: **QA Automation #10** (29 December 2026).
-
-| Suite | Result |
-|---|---:|
-| Playwright UI scenarios | 3 passed, 0 failed |
-| Newman API requests | 2 executed, 0 failed |
-| Newman assertions | 9 passed, 0 failed |
-| Combined automated checks | 12 passed, 0 failed |
-
-The run completed both the Playwright UI and Newman API jobs successfully. The Playwright report and test artifacts were uploaded as a GitHub Actions artifact (14-day retention).
-
-> **Security follow-up:** The same CI run reported 20 npm audit vulnerabilities (7 moderate, 12 high, 1 critical). The test run passed, but dependency security remediation remains in progress. A passing test suite does not mean the dependency tree is vulnerability-free.
+- Never use real payment credentials on a practice checkout flow.
 
 ## Execution Status and Limitations
-Screenshots and report files committed in this repository may represent earlier executions. The verified CI metrics above refer specifically to the recorded GitHub Actions run and its tested commit.
 
-The practice website is an external dependency and may change its selectors, validation messages, product catalogue, or checkout flow. Re-run the suite and inspect failures against the live site before treating the results as current evidence. The checkout scenario interacts with a third-party practice website; do not use real payment credentials.
+Screenshots and report files committed in this repository may represent earlier executions. The CI metrics above refer specifically to the linked workflow run and its tested commit.
+
+The practice website is an external dependency and may change its selectors, validation messages, product catalogue, or checkout flow. Re-run the suite and inspect failures against the live site before treating the results as current evidence. The checkout scenario interacts with a third-party practice website.
 
 ## Repository
+
 [DemoWebShop-Playwright-API-Automation](https://github.com/jobaelhaquearif/DemoWebShop-Playwright-API-Automation)
