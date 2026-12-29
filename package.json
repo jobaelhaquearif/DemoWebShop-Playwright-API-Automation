@@ -27,7 +27,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "allure-commandline": "^2.46.1",
+    "allure-commandline": "^2.46.2",
     "allure-playwright": "^3.14.0",
     "newman": "^6.2.1"
   }
